@@ -31,13 +31,13 @@ remove_action('wp_head', 'wp_custom_css_cb', 101); // Custom CSS.
 add_action('wp_enqueue_scripts', function () {
     wp_deregister_script('wp-embed'); // Remove wp-embed script.
     wp_dequeue_style('wp-block-library'); // Remove block library styles.
-    wp_dequeue_style('global-styles'); // Remove global styles.
     wp_dequeue_style('classic-theme-styles'); // Remove classic theme styles.
 });
 
-// Dequeue core block supports style in the footer.
+// Dequeue styles that core enqueues in the footer.
 add_action('wp_footer', function () {
     wp_dequeue_style('core-block-supports'); // Remove core block supports styles.
+    wp_dequeue_style('global-styles'); // Classic themes enqueue it in the footer (priority 1) and WordPress moves it to the head.
 });
 
 // Load specific scripts as modules.
@@ -100,7 +100,13 @@ add_filter('admin_footer_text', function () {
 add_filter('tiny_mce_before_init', function ($settings) {
     $settings['toolbar1'] = 'formatselect,bold,italic,bullist,numlist,blockquote,link,wp_adv';
     $settings['toolbar2'] = 'strikethrough,hr,pastetext,removeformat,charmap,undo,redo,wp_help';
-    $settings['block_formats'] = 'Paragraph=p;Heading 2=h2;Heading 3=h3;Heading 4=h4;Heading 5=h5;Heading 6=h6';
+    // Core's own strings, so the labels follow the admin language.
+    $settings['block_formats'] = __('Paragraph') . '=p;'
+        . __('Heading 2') . '=h2;'
+        . __('Heading 3') . '=h3;'
+        . __('Heading 4') . '=h4;'
+        . __('Heading 5') . '=h5;'
+        . __('Heading 6') . '=h6';
 
     $settings['paste_as_text'] = true;
     return $settings;
