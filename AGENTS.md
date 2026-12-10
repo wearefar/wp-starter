@@ -10,16 +10,7 @@
 
 ## Setup
 
-- Requirements: PHP 8.4+ and MySQL 5.7+.
-- Copy `.env.example` to `.env` and configure database credentials, WordPress authentication keys and salts, and any required plugin license keys.
-- Point the web server document root to `public/`.
-
-```sh
-composer install
-npm install
-npm run dev
-npm run build
-```
+Installation and configuration: see [README.md](README.md).
 
 ## Docs
 
