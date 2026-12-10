@@ -109,5 +109,11 @@ add_filter('tiny_mce_before_init', function ($settings) {
         . __('Heading 6') . '=h6';
 
     $settings['paste_as_text'] = true;
+    // Only the styles the content needs: the theme styles the rest, and pasted colors or fonts are dropped.
+    $settings['valid_styles'] = wp_json_encode([
+        '*' => 'text-align',
+        'img' => 'width,height',
+        'span' => 'font-style,font-weight',
+    ]);
     return $settings;
 });
